@@ -195,7 +195,7 @@ export function StatementWizard() {
 
       {step < 5 ? (
         <form
-          className="space-y-6 rounded-[1.5rem] border-[3px] border-ink bg-white p-6 shadow-[6px_6px_0_#12122a]"
+          className="space-y-6 rounded-2xl border border-border bg-white p-6"
           onSubmit={(e) => {
             e.preventDefault();
             goNext();

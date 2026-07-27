@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/layout/Container";
 import { cn } from "@/lib/utils";
@@ -17,21 +17,33 @@ const NAV = [
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b-[3px] border-ink bg-white/90 backdrop-blur">
-      <Container className="flex items-center justify-between gap-4 py-3">
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter] duration-500",
+        scrolled
+          ? "border-border bg-background/80 backdrop-blur-xl"
+          : "border-transparent bg-transparent"
+      )}
+    >
+      <Container className="flex items-center justify-between gap-4 py-4">
         <Link
           href="/"
-          className="font-display text-2xl font-bold tracking-tight text-ink wiggle"
+          className="text-sm font-semibold tracking-tight transition-opacity duration-300 hover:opacity-60"
         >
-          Access<span className="text-coral">Dossier</span>
-          <span className="ml-2 rounded-full bg-sun px-2 py-0.5 text-xs font-extrabold uppercase">
-            EAA
-          </span>
+          AccessDossier
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
           {NAV.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -40,9 +52,10 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-full px-3 py-2 text-sm font-bold",
-                  "focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring",
-                  active ? "bg-ink text-white" : "text-ink hover:bg-sun"
+                  "rounded-full px-3 py-2 text-sm transition-colors duration-300",
+                  active
+                    ? "bg-foreground text-background"
+                    : "text-muted-foreground hover:text-foreground"
                 )}
                 aria-current={active ? "page" : undefined}
               >
@@ -52,20 +65,20 @@ export function Header() {
           })}
           <Link
             href="/sign-in"
-            className="rounded-full px-3 py-2 text-sm font-bold text-ink hover:bg-mint/40"
+            className="ml-2 rounded-full px-3 py-2 text-sm text-muted-foreground transition-colors duration-300 hover:text-foreground"
           >
             Sign in
           </Link>
           <Link
             href="/statement-generator"
-            className="chunky-btn inline-flex items-center justify-center rounded-2xl border-[3px] border-ink bg-coral px-4 py-2 text-sm font-extrabold text-white"
+            className="btn-lift ml-1 inline-flex rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background"
           >
-            Make a statement →
+            Generate
           </Link>
         </nav>
 
         <Button
-          variant="sun"
+          variant="secondary"
           size="sm"
           className="md:hidden"
           aria-expanded={open}
@@ -77,13 +90,13 @@ export function Header() {
       </Container>
 
       {open ? (
-        <div id="mobile-nav" className="border-t-[3px] border-ink bg-white md:hidden">
-          <Container className="flex flex-col gap-2 py-4">
+        <div id="mobile-nav" className="border-t border-border bg-background md:hidden">
+          <Container className="flex flex-col gap-1 py-3">
             {NAV.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-2xl bg-muted px-4 py-3 text-base font-bold"
+                className="rounded-xl px-3 py-3 text-sm font-medium"
                 onClick={() => setOpen(false)}
               >
                 {item.label}
@@ -91,17 +104,10 @@ export function Header() {
             ))}
             <Link
               href="/sign-in"
-              className="rounded-2xl px-4 py-3 text-base font-bold"
+              className="rounded-xl px-3 py-3 text-sm"
               onClick={() => setOpen(false)}
             >
               Sign in
-            </Link>
-            <Link
-              href="/statement-generator"
-              className="chunky-btn mt-1 inline-flex items-center justify-center rounded-2xl border-[3px] border-ink bg-coral px-4 py-3 font-extrabold text-white"
-              onClick={() => setOpen(false)}
-            >
-              Make a statement →
             </Link>
           </Container>
         </div>

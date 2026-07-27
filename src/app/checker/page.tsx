@@ -1,46 +1,35 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { CheckerForm } from "@/components/checker/CheckerForm";
 import { Reveal } from "@/components/motion/Reveal";
+import { TextReveal } from "@/components/motion/TextReveal";
 
 export const metadata: Metadata = {
-  title: "Free EAA accessibility checker",
+  title: "Free accessibility checker",
   description:
-    "Run a free single-page accessibility check. Automated testing detects roughly 25–33% of WCAG issues.",
+    "Single-page accessibility check with honest coverage limits.",
 };
 
 export default function CheckerPage() {
   return (
-    <main id="main-content" className="py-12">
+    <main id="main-content" className="py-16">
       <Container>
-        <div className="mx-auto max-w-3xl">
+        <div className="mx-auto max-w-2xl">
           <Reveal>
-            <div className="mb-8 flex items-start justify-between gap-4">
-              <div>
-                <p className="inline-flex rounded-full border-[3px] border-ink bg-sun px-3 py-1 text-xs font-extrabold uppercase">
-                  Single URL · honest coverage
-                </p>
-                <h1 className="mega-title mt-4 text-4xl sm:text-6xl">
-                  Checker that
-                  <span className="text-coral"> won’t lie </span>
-                  to you.
-                </h1>
-                <p className="mt-3 text-lg text-muted-foreground">
-                  Findings to investigate — not a certificate of compliance.
-                </p>
-              </div>
-              <Image
-                src="/images/features-visual.png"
-                alt=""
-                width={120}
-                height={90}
-                className="hidden rounded-xl border-[3px] border-ink sm:block"
-                aria-hidden="true"
-              />
-            </div>
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              Single URL
+            </p>
           </Reveal>
-          <div className="chunky-card p-4 sm:p-6">
+          <TextReveal
+            text="Checker with honest limits"
+            className="display mt-4 text-4xl sm:text-5xl"
+          />
+          <Reveal delayMs={160}>
+            <p className="mt-4 text-muted-foreground">
+              Findings to investigate — not a certificate of compliance.
+            </p>
+          </Reveal>
+          <div className="soft-card mt-10 p-5 sm:p-8">
             <CheckerForm />
           </div>
         </div>

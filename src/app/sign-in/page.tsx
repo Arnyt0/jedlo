@@ -3,10 +3,11 @@ import { redirect } from "next/navigation";
 import { Container } from "@/components/layout/Container";
 import { SignInForm } from "@/components/auth/SignInForm";
 import { getSession } from "@/lib/session";
+import { Reveal } from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
   title: "Sign in",
-  description: "Sign in to AccessDossier with a magic link. No passwords.",
+  description: "Sign in to AccessDossier with a magic link.",
   robots: { index: false, follow: false },
 };
 
@@ -15,17 +16,19 @@ export default async function SignInPage() {
   if (session) redirect("/app");
 
   return (
-    <main id="main-content" className="py-12">
+    <main id="main-content" className="py-20">
       <Container>
         <div className="mx-auto max-w-md">
-          <p className="inline-flex rounded-full border-[3px] border-ink bg-sun px-3 py-1 text-xs font-extrabold uppercase">
-            Passwordless
-          </p>
-          <h1 className="mega-title mt-4 text-4xl sm:text-5xl">Sign in</h1>
-          <p className="mt-2 text-muted-foreground">
-            Magic link only. Free tools still don’t need an account.
-          </p>
-          <div className="chunky-card mt-8 p-6">
+          <Reveal>
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              Account
+            </p>
+            <h1 className="display mt-4 text-4xl">Sign in</h1>
+            <p className="mt-3 text-sm text-muted-foreground">
+              Magic link only. Free tools do not require an account.
+            </p>
+          </Reveal>
+          <div className="soft-card mt-8 p-6">
             <SignInForm />
           </div>
         </div>

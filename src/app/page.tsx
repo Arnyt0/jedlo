@@ -1,13 +1,14 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
+import { TextReveal } from "@/components/motion/TextReveal";
+import { AnimatedOrb } from "@/components/motion/AnimatedOrb";
 
 export const metadata: Metadata = {
-  title: "Make your EAA paperwork actually happen",
+  title: "EAA documentation for EU websites",
   description:
-    "Big energy Accessibility Statement generator + EAA documentation for EU websites. Free, honest, no overlay nonsense.",
+    "Minimal Accessibility Statement generator and documentation tools. Honest about automation. Never certifies compliance.",
 };
 
 const jsonLd = {
@@ -20,276 +21,218 @@ const jsonLd = {
     "@type": "Offer",
     price: "0",
     priceCurrency: "EUR",
-    description: "Free Accessibility Statement generator",
   },
 };
 
 const MARQUEE = [
-  "No fake certificates",
-  "No overlay widgets",
+  "Documents · never certifies",
+  "No overlays",
   "Free statement generator",
-  "Honest about the 25–33% scan limit",
-  "Built for EAA paperwork",
-  "Keyboard-friendly vibes",
+  "25–33% scan coverage",
+  "EN 301 549 self-assessment",
+  "Hosted statements",
 ];
 
 export default function HomePage() {
   return (
-    <main id="main-content" className="relative overflow-hidden">
+    <main id="main-content" className="relative">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div
-        aria-hidden="true"
-        className="blob left-[-6rem] top-24 h-56 w-56 bg-sun"
-      />
-      <div
-        aria-hidden="true"
-        className="blob right-[-4rem] top-40 h-64 w-64 bg-coral/70"
-        style={{ animationDelay: "1.2s" }}
-      />
-      <div
-        aria-hidden="true"
-        className="blob bottom-40 left-1/3 h-40 w-40 bg-mint/70"
-        style={{ animationDelay: "0.6s" }}
-      />
-
-      <section className="relative pt-12 sm:pt-16">
-        <Container>
-          <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-            <div className="pop-in">
-              <p className="inline-flex rounded-full border-[3px] border-ink bg-white px-4 py-1 text-sm font-extrabold uppercase tracking-wide shadow-[4px_4px_0_#12122a]">
-                European Accessibility Act · docs, not drama
+      <section className="relative overflow-hidden pt-20 sm:pt-28">
+        <div aria-hidden="true" className="grid-fade pointer-events-none absolute inset-0" />
+        <Container className="relative grid items-center gap-16 lg:grid-cols-[1.15fr_0.85fr]">
+          <div>
+            <Reveal>
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                European Accessibility Act
               </p>
-              <h1 className="mega-title mt-6 text-5xl text-ink sm:text-7xl lg:text-8xl">
-                Stop
-                <span className="mx-2 inline-block rotate-[-2deg] rounded-2xl bg-coral px-3 text-white">
-                  panicking
-                </span>
-                <br />
-                about EAA.
-                <br />
-                <span className="text-primary">Start documenting.</span>
-              </h1>
-              <p className="mt-6 max-w-xl text-lg font-medium text-muted-foreground sm:text-xl">
-                AccessDossier is the loud, honest toolkit that helps EU websites
-                produce Accessibility Statements and self-assessment reports —
-                without selling you a fake certificate or a useless overlay.
+            </Reveal>
+            <TextReveal
+              text="Document accessibility. Without the theatre."
+              className="display mt-6 max-w-3xl text-5xl sm:text-6xl lg:text-7xl"
+            />
+            <Reveal delayMs={280}>
+              <p className="mt-6 max-w-xl text-base text-muted-foreground sm:text-lg">
+                AccessDossier helps EU businesses produce Accessibility
+                Statements and EN&nbsp;301&nbsp;549 self-assessment documentation.
+                Clear limits. No fake certificates. No overlay widgets.
               </p>
-              <div className="mt-8 flex flex-wrap gap-4">
+            </Reveal>
+            <Reveal delayMs={420}>
+              <div className="mt-10 flex flex-wrap gap-3">
                 <Link
                   href="/statement-generator"
-                  className="chunky-btn inline-flex rounded-2xl border-[3px] border-ink bg-ink px-6 py-4 text-lg font-extrabold text-white"
+                  className="btn-lift inline-flex rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background"
                 >
                   Free statement generator
                 </Link>
                 <Link
                   href="/checker"
-                  className="chunky-btn inline-flex rounded-2xl border-[3px] border-ink bg-sun px-6 py-4 text-lg font-extrabold text-ink"
+                  className="btn-lift inline-flex rounded-full border border-border bg-white px-6 py-3 text-sm font-medium transition-colors hover:border-foreground"
                 >
-                  Zap a page with the checker
+                  Run a page check
                 </Link>
               </div>
-              <p className="mt-4 text-sm font-bold text-ink/70">
-                No account. No email wall. Copy HTML + Markdown in minutes.
+              <p className="mt-4 text-sm text-muted-foreground">
+                No account required for free tools.
               </p>
-            </div>
-
-            <div className="relative">
-              <div className="chunky-card relative overflow-hidden bg-white p-3">
-                <Image
-                  src="/images/hero-illustration.png"
-                  alt="Illustration of a business owner preparing an accessibility checklist on a laptop"
-                  width={1280}
-                  height={720}
-                  className="h-auto w-full rounded-2xl"
-                  priority
-                />
-              </div>
-              <div className="bounce-soft absolute -bottom-4 -left-3 rounded-2xl border-[3px] border-ink bg-mint px-4 py-2 text-sm font-extrabold shadow-[4px_4px_0_#12122a]">
-                Self-declared docs ✓
-              </div>
-              <div className="absolute -right-2 -top-3 rotate-6 rounded-2xl border-[3px] border-ink bg-sun px-4 py-2 text-sm font-extrabold shadow-[4px_4px_0_#12122a]">
-                Not a certificate ✦
-              </div>
-            </div>
+            </Reveal>
           </div>
+
+          <Reveal variant="scale" delayMs={150}>
+            <div className="mx-auto w-full max-w-md">
+              <AnimatedOrb />
+            </div>
+          </Reveal>
         </Container>
       </section>
 
-      <div className="marquee mt-16" aria-hidden="true">
-        <div className="marquee-track">
+      <div className="marquee-min mt-24" aria-hidden="true">
+        <div className="marquee-min-track">
           {[...MARQUEE, ...MARQUEE].map((item, index) => (
-            <span key={`${item}-${index}`} className="inline-flex items-center gap-2">
-              {item} <span aria-hidden="true">★</span>
-            </span>
+            <span key={`${item}-${index}`}>{item}</span>
           ))}
         </div>
       </div>
 
-      <section className="py-20">
+      <section className="py-28">
         <Container>
           <Reveal>
-            <h2 className="mega-title text-center text-4xl sm:text-6xl">
-              Three free tools.
-              <span className="block text-coral">Zero guilt trips.</span>
-            </h2>
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              Free forever
+            </p>
           </Reveal>
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          <TextReveal
+            as="h2"
+            text="Three tools. No gatekeeping."
+            className="display mt-4 max-w-3xl text-4xl sm:text-5xl"
+          />
+          <div className="mt-14 grid gap-4 md:grid-cols-3">
             {[
               {
-                title: "Statement machine",
-                body: "A 5-step wizard that spits out a regulator-shaped Accessibility Statement in HTML + Markdown.",
+                title: "Statement generator",
+                body: "EU-shaped wizard. Outputs semantic HTML and Markdown from your own declarations.",
                 href: "/statement-generator",
-                badge: "FREE",
-                color: "bg-coral text-white",
               },
               {
-                title: "Page checker",
-                body: "Single-URL axe scan. We yell the truth at you: automation finds maybe a quarter to a third of issues.",
+                title: "Single-URL checker",
+                body: "Automated findings with an honest coverage disclaimer on every result.",
                 href: "/checker",
-                badge: "FREE",
-                color: "bg-primary text-white",
               },
               {
-                title: "Guide buffet",
-                body: "Country + platform explainers for SK, DE/BFSG, Shopify, Woo and friends.",
+                title: "Guides",
+                body: "Country and platform notes for EAA documentation — not legal advice.",
                 href: "/guides",
-                badge: "FREE",
-                color: "bg-sun text-ink",
               },
             ].map((card, index) => (
-              <Reveal key={card.href} delayMs={index * 120}>
-                <article className="chunky-card flex h-full flex-col p-6">
-                  <span
-                    className={`inline-flex w-fit rounded-full px-3 py-1 text-xs font-extrabold ${card.color}`}
-                  >
-                    {card.badge}
+              <Reveal key={card.href} delayMs={index * 100}>
+                <Link
+                  href={card.href}
+                  className="soft-card group block h-full p-7 transition-transform duration-500 hover:-translate-y-1"
+                >
+                  <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                    0{index + 1}
+                  </p>
+                  <h3 className="mt-6 text-xl font-medium tracking-tight">{card.title}</h3>
+                  <p className="mt-3 text-sm text-muted-foreground">{card.body}</p>
+                  <span className="link-underline mt-8 inline-block text-sm">
+                    Open
                   </span>
-                  <h3 className="font-display mt-4 text-3xl font-bold">{card.title}</h3>
-                  <p className="mt-3 flex-1 text-muted-foreground">{card.body}</p>
-                  <Link
-                    href={card.href}
-                    className="mt-6 inline-flex font-extrabold text-primary underline decoration-[3px] underline-offset-4"
-                  >
-                    Open it →
-                  </Link>
-                </article>
+                </Link>
               </Reveal>
             ))}
           </div>
         </Container>
       </section>
 
-      <section className="py-8">
+      <section className="border-y border-border py-28">
+        <Container className="grid items-center gap-12 lg:grid-cols-2">
+          <Reveal variant="left">
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              Principles
+            </p>
+            <h2 className="display mt-4 text-4xl sm:text-5xl">
+              Quiet product.
+              <br />
+              Strict honesty.
+            </h2>
+          </Reveal>
+          <div className="space-y-6">
+            {[
+              {
+                title: "You declare status",
+                body: "The tool can warn. It never silently marks a site fully compliant.",
+              },
+              {
+                title: "Automation has limits",
+                body: "Scans catch roughly 25–33% of WCAG issues. Manual testing remains required.",
+              },
+              {
+                title: "No overlays",
+                body: "We never ship or recommend accessibility overlay widgets.",
+              },
+            ].map((item, index) => (
+              <Reveal key={item.title} delayMs={index * 120}>
+                <div className="border-b border-border pb-6">
+                  <h3 className="text-lg font-medium tracking-tight">{item.title}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{item.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-28">
         <Container>
           <Reveal>
-            <div className="chunky-card grid items-center gap-8 overflow-hidden bg-white p-6 md:grid-cols-2 md:p-10">
-              <div>
-                <h2 className="mega-title text-4xl sm:text-5xl">
-                  Overlays?
-                  <span className="block text-coral">Hard pass.</span>
-                </h2>
-                <p className="mt-4 text-lg text-muted-foreground">
-                  Accessibility overlay widgets do not create compliance. We
-                  never ship one, never recommend one, and we made a whole page
-                  roasting the idea.
+            <div className="soft-card overflow-hidden px-8 py-14 sm:px-14">
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                Paid when you need a dossier
+              </p>
+              <TextReveal
+                as="h2"
+                text="Hosted statements. Crawls. Immutable reports."
+                className="display mt-4 max-w-3xl text-4xl sm:text-5xl"
+              />
+              <Reveal delayMs={200}>
+                <p className="mt-5 max-w-2xl text-muted-foreground">
+                  Solo from €149/year. Agency up to 5 sites. Free generator and
+                  checker stay ungated forever.
                 </p>
                 <Link
-                  href="/why-overlays-dont-work"
-                  className="chunky-btn mt-6 inline-flex rounded-2xl border-[3px] border-ink bg-ink px-5 py-3 font-extrabold text-white"
+                  href="/pricing"
+                  className="btn-lift mt-8 inline-flex rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background"
                 >
-                  Why overlays flop
+                  View pricing
                 </Link>
-              </div>
-              <Image
-                src="/images/no-overlays.png"
-                alt="Cartoon illustration rejecting accessibility overlay widgets"
-                width={1280}
-                height={720}
-                className="h-auto w-full rounded-2xl border-[3px] border-ink"
-              />
+              </Reveal>
             </div>
           </Reveal>
         </Container>
       </section>
 
-      <section className="py-20">
-        <Container>
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-            <Reveal>
-              <Image
-                src="/images/features-visual.png"
-                alt="Colorful icons representing scanning, statements, and documentation"
-                width={1024}
-                height={768}
-                className="h-auto w-full rounded-[2rem] border-[3px] border-ink shadow-[10px_10px_0_#12122a]"
-              />
-            </Reveal>
-            <Reveal delayMs={120}>
-              <h2 className="mega-title text-4xl sm:text-6xl">
-                When free isn’t enough, get the{" "}
-                <span className="rounded-xl bg-mint px-2">dossier</span>.
-              </h2>
-              <ul className="mt-6 space-y-3 text-lg font-semibold">
-                {[
-                  "Hosted, dated statement URL with version history",
-                  "Crawl up to 100 pages",
-                  "EN 301 549 self-assessment matrix",
-                  "Immutable conformance report snapshot",
-                ].map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="mt-1 inline-flex h-7 w-7 items-center justify-center rounded-full border-[3px] border-ink bg-sun text-sm"
-                    >
-                      ✓
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/pricing"
-                className="chunky-btn mt-8 inline-flex rounded-2xl border-[3px] border-ink bg-coral px-6 py-4 text-lg font-extrabold text-white"
-              >
-                See pricing from €149/yr
-              </Link>
-            </Reveal>
-          </div>
-        </Container>
-      </section>
-
-      <section className="pb-24">
-        <Container>
-          <Reveal>
-            <div className="relative overflow-hidden rounded-[2rem] border-[3px] border-ink bg-primary px-6 py-14 text-center text-white shadow-[12px_12px_0_#12122a] sm:px-12">
-              <Image
-                src="/images/stamp-doc.png"
-                alt=""
-                width={200}
-                height={200}
-                className="spin-slow pointer-events-none absolute -left-6 -top-6 h-32 w-32 opacity-30"
-                aria-hidden="true"
-              />
-              <h2 className="mega-title text-4xl sm:text-6xl">
-                Your future Accessibility Statement
-                <br />
-                is one wizard away.
-              </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-lg text-white/90">
-                You declare the status. We help you structure it. Regulators
-                want a dated statement — not a mystery badge.
-              </p>
-              <Link
-                href="/statement-generator"
-                className="chunky-btn mt-8 inline-flex rounded-2xl border-[3px] border-ink bg-sun px-8 py-4 text-lg font-extrabold text-ink"
-              >
-                Generate mine free →
-              </Link>
-            </div>
+      <section className="pb-28">
+        <Container className="text-center">
+          <TextReveal
+            as="h2"
+            text="Start with a statement."
+            className="display text-4xl sm:text-6xl"
+          />
+          <Reveal delayMs={200}>
+            <p className="mx-auto mt-5 max-w-lg text-muted-foreground">
+              Five steps. Session storage only. Copy HTML or Markdown when
+              you’re done.
+            </p>
+            <Link
+              href="/statement-generator"
+              className="btn-lift mt-8 inline-flex rounded-full bg-foreground px-7 py-3.5 text-sm font-medium text-background"
+            >
+              Generate free
+            </Link>
           </Reveal>
         </Container>
       </section>

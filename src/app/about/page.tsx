@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
+import { TextReveal } from "@/components/motion/TextReveal";
 
 export const metadata: Metadata = {
   title: "About",
@@ -11,48 +11,41 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main id="main-content" className="py-12">
+    <main id="main-content" className="py-20">
       <Container>
-        <article className="mx-auto max-w-3xl">
+        <article className="mx-auto max-w-2xl">
           <Reveal>
-            <h1 className="mega-title text-5xl sm:text-7xl">
-              Built for people who
-              <span className="text-coral"> hate </span>
-              compliance theatre.
-            </h1>
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              About
+            </p>
           </Reveal>
-          <Reveal>
-            <div className="chunky-card mt-8 overflow-hidden p-3">
-              <Image
-                src="/images/hero-illustration.png"
-                alt="Illustration representing accessibility documentation work"
-                width={1280}
-                height={720}
-                className="rounded-2xl"
-              />
+          <TextReveal
+            text="Documentation with clear limits."
+            className="display mt-4 text-4xl sm:text-6xl"
+          />
+          <Reveal delayMs={160}>
+            <div className="prose-guide mt-10">
+              <p>
+                AccessDossier helps small and mid-size EU businesses produce
+                Accessibility Statements and EN&nbsp;301&nbsp;549 self-assessment
+                documentation under the European Accessibility Act.
+              </p>
+              <h2>What we are</h2>
+              <p>A documentation product. Structured, dated, and honest.</p>
+              <h2>What we are not</h2>
+              <ul>
+                <li>Not an auditor</li>
+                <li>Not a certification body</li>
+                <li>Not legal advice</li>
+                <li>Not an overlay vendor</li>
+              </ul>
+              <h2>Business details</h2>
+              <p>
+                Replace this section with your real legal entity name, address,
+                and contact details before taking payment.
+              </p>
             </div>
           </Reveal>
-          <div className="prose-guide mt-8 rounded-[2rem] border-[3px] border-ink bg-white p-6 shadow-[8px_8px_0_#12122a] sm:p-8">
-            <p>
-              AccessDossier helps small and mid-size EU businesses produce the
-              accessibility documentation the European Accessibility Act makes
-              hard to ignore.
-            </p>
-            <h2>What we are</h2>
-            <p>A documentation product with personality and honest limits.</p>
-            <h2>What we are not</h2>
-            <ul>
-              <li>Not an auditor</li>
-              <li>Not a certification body</li>
-              <li>Not legal advice</li>
-              <li>Not an overlay vendor</li>
-            </ul>
-            <h2>Business details</h2>
-            <p>
-              Replace this section with your real legal entity name, registered
-              address, and contact details before taking payment.
-            </p>
-          </div>
         </article>
       </Container>
     </main>

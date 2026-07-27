@@ -3,25 +3,25 @@ import { Container } from "@/components/layout/Container";
 
 export default function NotFound() {
   return (
-    <main id="main-content" className="py-20">
+    <main id="main-content" className="py-28">
       <Container className="text-center">
-        <p className="font-display text-8xl font-bold text-coral">404</p>
-        <h1 className="mega-title mt-4 text-4xl">This page ghosted us.</h1>
+        <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">404</p>
+        <h1 className="display mt-4 text-4xl sm:text-5xl">Page not found</h1>
         <p className="mt-3 text-muted-foreground">
-          Try the statement generator or bounce back home.
+          That URL does not exist.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
             href="/"
-            className="chunky-btn inline-flex rounded-2xl border-[3px] border-ink bg-ink px-5 py-3 font-extrabold text-white"
+            className="btn-lift inline-flex rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background"
           >
             Home
           </Link>
           <Link
-            href="/statement-generator"
-            className="chunky-btn inline-flex rounded-2xl border-[3px] border-ink bg-sun px-5 py-3 font-extrabold"
+            href="/guides"
+            className="btn-lift inline-flex rounded-full border border-border px-5 py-2.5 text-sm font-medium"
           >
-            Generator
+            Guides
           </Link>
         </div>
       </Container>
