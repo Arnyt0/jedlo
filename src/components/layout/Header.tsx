@@ -50,6 +50,12 @@ export function Header() {
             );
           })}
           <Link
+            href="/sign-in"
+            className="rounded-lg px-3 py-2 text-sm font-semibold text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            Sign in
+          </Link>
+          <Link
             href="/statement-generator"
             className="inline-flex items-center justify-center rounded-lg border border-transparent bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground hover:bg-primary-hover focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
@@ -85,6 +91,13 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
+            <Link
+              href="/sign-in"
+              className="rounded-lg px-3 py-3 text-base font-semibold text-foreground hover:bg-muted"
+              onClick={() => setOpen(false)}
+            >
+              Sign in
+            </Link>
             <Link
               href="/statement-generator"
               className="mt-2 inline-flex items-center justify-center rounded-lg bg-primary px-4 py-3 font-semibold text-primary-foreground"
