@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Fredoka } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SkipLink } from "@/components/layout/SkipLink";
@@ -15,23 +15,29 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://accessdossier.eu";
+const display = Fredoka({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+});
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://accessdossier.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "AccessDossier — EAA Accessibility Statement & documentation",
+    default: "AccessDossier — Make your EAA paperwork actually happen",
     template: "%s · AccessDossier",
   },
   description:
-    "Free Accessibility Statement generator and EAA documentation tools for EU businesses. We document compliance — we never certify it.",
+    "The fun, honest Accessibility Statement generator and EAA documentation toolkit for EU websites. Documents compliance — never certifies it.",
   openGraph: {
     type: "website",
     locale: "en_GB",
     siteName: "AccessDossier",
-    title: "AccessDossier — EAA Accessibility Statement & documentation",
+    title: "AccessDossier — EAA docs without the boring certificate theatre",
     description:
-      "Produce your own Accessibility Statement and EN 301 549 self-assessment documentation for the European Accessibility Act.",
+      "Generate statements, scan pages, and keep evidence. Honest about automation limits. Never sells overlays.",
   },
   robots: {
     index: true,
@@ -47,7 +53,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen flex-col antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${display.variable} flex min-h-screen flex-col antialiased`}
       >
         <SkipLink />
         <Header />

@@ -5,22 +5,23 @@ export default function NotFound() {
   return (
     <main id="main-content" className="py-20">
       <Container className="text-center">
-        <h1 className="text-3xl font-bold">Page not found</h1>
+        <p className="font-display text-8xl font-bold text-coral">404</p>
+        <h1 className="mega-title mt-4 text-4xl">This page ghosted us.</h1>
         <p className="mt-3 text-muted-foreground">
-          That URL does not exist. Try the statement generator or guides index.
+          Try the statement generator or bounce back home.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
             href="/"
-            className="rounded-lg bg-primary px-4 py-2.5 font-semibold text-primary-foreground"
+            className="chunky-btn inline-flex rounded-2xl border-[3px] border-ink bg-ink px-5 py-3 font-extrabold text-white"
           >
             Home
           </Link>
           <Link
-            href="/guides"
-            className="rounded-lg border border-border px-4 py-2.5 font-semibold"
+            href="/statement-generator"
+            className="chunky-btn inline-flex rounded-2xl border-[3px] border-ink bg-sun px-5 py-3 font-extrabold"
           >
-            Guides
+            Generator
           </Link>
         </div>
       </Container>

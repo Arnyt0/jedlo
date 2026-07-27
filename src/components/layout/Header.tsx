@@ -8,7 +8,7 @@ import { Container } from "@/components/layout/Container";
 import { cn } from "@/lib/utils";
 
 const NAV = [
-  { href: "/statement-generator", label: "Statement generator" },
+  { href: "/statement-generator", label: "Statement" },
   { href: "/checker", label: "Checker" },
   { href: "/guides", label: "Guides" },
   { href: "/pricing", label: "Pricing" },
@@ -19,16 +19,19 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b-[3px] border-ink bg-white/90 backdrop-blur">
       <Container className="flex items-center justify-between gap-4 py-3">
         <Link
           href="/"
-          className="text-lg font-bold tracking-tight text-foreground focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="font-display text-2xl font-bold tracking-tight text-ink wiggle"
         >
-          Access<span className="text-primary">Dossier</span>
+          Access<span className="text-coral">Dossier</span>
+          <span className="ml-2 rounded-full bg-sun px-2 py-0.5 text-xs font-extrabold uppercase">
+            EAA
+          </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-2 md:flex">
           {NAV.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -37,11 +40,9 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-lg px-3 py-2 text-sm font-semibold",
+                  "rounded-full px-3 py-2 text-sm font-bold",
                   "focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring",
-                  active
-                    ? "bg-accent text-primary"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  active ? "bg-ink text-white" : "text-ink hover:bg-sun"
                 )}
                 aria-current={active ? "page" : undefined}
               >
@@ -51,41 +52,38 @@ export function Header() {
           })}
           <Link
             href="/sign-in"
-            className="rounded-lg px-3 py-2 text-sm font-semibold text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="rounded-full px-3 py-2 text-sm font-bold text-ink hover:bg-mint/40"
           >
             Sign in
           </Link>
           <Link
             href="/statement-generator"
-            className="inline-flex items-center justify-center rounded-lg border border-transparent bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground hover:bg-primary-hover focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="chunky-btn inline-flex items-center justify-center rounded-2xl border-[3px] border-ink bg-coral px-4 py-2 text-sm font-extrabold text-white"
           >
-            Generate statement
+            Make a statement →
           </Link>
         </nav>
 
         <Button
-          variant="secondary"
+          variant="sun"
           size="sm"
           className="md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? "Close menu" : "Menu"}
+          {open ? "Close" : "Menu"}
         </Button>
       </Container>
 
       {open ? (
-        <div
-          id="mobile-nav"
-          className="border-t border-border bg-white md:hidden"
-        >
-          <Container className="flex flex-col gap-1 py-3">
+        <div id="mobile-nav" className="border-t-[3px] border-ink bg-white md:hidden">
+          <Container className="flex flex-col gap-2 py-4">
             {NAV.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-lg px-3 py-3 text-base font-semibold text-foreground hover:bg-muted"
+                className="rounded-2xl bg-muted px-4 py-3 text-base font-bold"
                 onClick={() => setOpen(false)}
               >
                 {item.label}
@@ -93,17 +91,17 @@ export function Header() {
             ))}
             <Link
               href="/sign-in"
-              className="rounded-lg px-3 py-3 text-base font-semibold text-foreground hover:bg-muted"
+              className="rounded-2xl px-4 py-3 text-base font-bold"
               onClick={() => setOpen(false)}
             >
               Sign in
             </Link>
             <Link
               href="/statement-generator"
-              className="mt-2 inline-flex items-center justify-center rounded-lg bg-primary px-4 py-3 font-semibold text-primary-foreground"
+              className="chunky-btn mt-1 inline-flex items-center justify-center rounded-2xl border-[3px] border-ink bg-coral px-4 py-3 font-extrabold text-white"
               onClick={() => setOpen(false)}
             >
-              Generate statement
+              Make a statement →
             </Link>
           </Container>
         </div>

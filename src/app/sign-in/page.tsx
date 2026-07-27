@@ -18,12 +18,14 @@ export default async function SignInPage() {
     <main id="main-content" className="py-12">
       <Container>
         <div className="mx-auto max-w-md">
-          <h1 className="text-3xl font-bold tracking-tight">Sign in</h1>
-          <p className="mt-2 text-muted-foreground">
-            Access your sites, hosted statements, crawls, and conformance
-            reports. Documentation tools — not certification.
+          <p className="inline-flex rounded-full border-[3px] border-ink bg-sun px-3 py-1 text-xs font-extrabold uppercase">
+            Passwordless
           </p>
-          <div className="mt-8 rounded-2xl border border-border bg-white p-6 shadow-sm">
+          <h1 className="mega-title mt-4 text-4xl sm:text-5xl">Sign in</h1>
+          <p className="mt-2 text-muted-foreground">
+            Magic link only. Free tools still don’t need an account.
+          </p>
+          <div className="chunky-card mt-8 p-6">
             <SignInForm />
           </div>
         </div>

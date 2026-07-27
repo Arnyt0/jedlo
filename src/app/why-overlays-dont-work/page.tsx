@@ -1,90 +1,77 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
-import { Alert } from "@/components/ui/Alert";
+import { Reveal } from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
   title: "Why accessibility overlays don't work",
   description:
-    "Accessibility overlay widgets do not create EAA or WCAG compliance. AccessDossier never ships or recommends overlays.",
+    "Overlays do not create EAA compliance. AccessDossier never ships or recommends them.",
 };
 
 export default function OverlaysPage() {
   return (
-    <main id="main-content" className="py-12">
+    <main id="main-content" className="py-14">
       <Container>
-        <article className="mx-auto max-w-3xl">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Why accessibility overlays don&apos;t work
-          </h1>
-          <p className="mt-4 text-lg text-muted-foreground">
-            AccessDossier will never ship, suggest, or upsell an accessibility
-            overlay widget. That is a credibility marker for the buyers we serve.
-          </p>
-
-          <Alert className="mt-8" variant="danger" title="Our position">
-            Overlay widgets do not create compliance with the European
-            Accessibility Act, EN&nbsp;301&nbsp;549, or WCAG. Treating them as a
-            fix is how organisations get surprised by regulators, disability
-            advocates, and procurement reviewers.
-          </Alert>
-
-          <div className="prose-guide mt-10">
-            <h2>What overlays claim</h2>
-            <p>
-              Overlay vendors often imply that dropping a script onto a website
-              remediates accessibility barriers automatically. That message is
-              attractive because it sounds cheaper than fixing templates,
-              content, and components.
+        <article className="mx-auto max-w-4xl">
+          <Reveal>
+            <p className="inline-flex rounded-full border-[3px] border-ink bg-sun px-4 py-1 text-sm font-extrabold uppercase shadow-[4px_4px_0_#12122a]">
+              Credibility page
             </p>
+            <h1 className="mega-title mt-5 text-5xl sm:text-7xl">
+              Overlays don’t
+              <span className="text-coral"> magic </span>
+              your site accessible.
+            </h1>
+          </Reveal>
 
-            <h2>What actually creates accessibility</h2>
-            <ul>
-              <li>Semantic HTML and correct labelling</li>
-              <li>Keyboard operability without traps</li>
-              <li>Meaningful text alternatives and captions</li>
-              <li>Sufficient contrast and resizable text</li>
-              <li>Accessible names and states for custom widgets</li>
-              <li>Content and design decisions made by humans</li>
-            </ul>
+          <Reveal>
+            <div className="chunky-card mt-10 overflow-hidden p-3">
+              <Image
+                src="/images/no-overlays.png"
+                alt="Illustration of rejecting accessibility overlay widgets"
+                width={1280}
+                height={720}
+                className="h-auto w-full rounded-2xl"
+              />
+            </div>
+          </Reveal>
 
-            <h2>Why overlays fail that test</h2>
-            <p>
-              Overlays sit on top of broken markup. They cannot reliably rewrite
-              every interaction, every third-party widget, every PDF, or every
-              content decision. Assistive technology users frequently disable
-              them. Disability organisations have publicly criticised overlay
-              marketing for years.
-            </p>
+          <Reveal>
+            <div className="prose-guide mt-10 rounded-[2rem] border-[3px] border-ink bg-white p-6 shadow-[8px_8px_0_#12122a] sm:p-10">
+              <h2>What they promise</h2>
+              <p>
+                Drop in a script. Suddenly everything is “compliant.” Sounds
+                cheap. Sounds easy. Sounds like something a sales deck invented.
+              </p>
+              <h2>What actually works</h2>
+              <ul>
+                <li>Semantic HTML and real labels</li>
+                <li>Keyboard access without traps</li>
+                <li>Meaningful alternatives and captions</li>
+                <li>Contrast, focus, and human content decisions</li>
+              </ul>
+              <h2>Our stance</h2>
+              <p>
+                AccessDossier will never ship, suggest, or upsell an overlay.
+                We help you document a self-assessment. That’s the product.
+              </p>
+            </div>
+          </Reveal>
 
-            <h2>What to do instead</h2>
-            <ol>
-              <li>Test with automation and manual methods</li>
-              <li>Fix root causes in your theme, templates, and content</li>
-              <li>Publish an honest Accessibility Statement</li>
-              <li>Keep an evidence trail for information requests</li>
-            </ol>
-
-            <h2>How AccessDossier fits</h2>
-            <p>
-              We help you document self-declared statements and self-assessment
-              reports. We do not certify compliance, and we do not sell overlay
-              theatre.
-            </p>
-          </div>
-
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-10 flex flex-wrap gap-4">
             <Link
               href="/statement-generator"
-              className="inline-flex rounded-lg bg-primary px-4 py-2.5 font-semibold text-primary-foreground hover:bg-primary-hover"
+              className="chunky-btn inline-flex rounded-2xl border-[3px] border-ink bg-coral px-5 py-3 font-extrabold text-white"
             >
-              Generate a real statement
+              Make a real statement
             </Link>
             <Link
               href="/guides/automated-testing-limits"
-              className="inline-flex rounded-lg border border-border bg-white px-4 py-2.5 font-semibold hover:bg-muted"
+              className="chunky-btn inline-flex rounded-2xl border-[3px] border-ink bg-white px-5 py-3 font-extrabold"
             >
-              Read automation limits
+              Automation limits
             </Link>
           </div>
         </article>
