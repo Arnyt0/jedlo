@@ -4,7 +4,7 @@
 .env*.local
 
 # dependencies
-/node_modules
+node_modules
 /.pnp
 .pnp.*
 .yarn/*
@@ -26,6 +26,7 @@
 # misc
 .DS_Store
 *.pem
+worker/.env
 
 # debug
 npm-debug.log*

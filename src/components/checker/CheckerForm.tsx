@@ -22,41 +22,6 @@ type ScanResult = {
   note: string;
 };
 
-const DEMO_FINDINGS: Finding[] = [
-  {
-    ruleId: "image-alt",
-    impact: "critical",
-    help: "Images must have alternate text",
-    helpUrl: "https://dequeuniversity.com/rules/axe/4.10/image-alt",
-    wcag: ["1.1.1"],
-    nodes: 3,
-  },
-  {
-    ruleId: "color-contrast",
-    impact: "serious",
-    help: "Elements must meet minimum colour contrast ratio thresholds",
-    helpUrl: "https://dequeuniversity.com/rules/axe/4.10/color-contrast",
-    wcag: ["1.4.3"],
-    nodes: 8,
-  },
-  {
-    ruleId: "label",
-    impact: "critical",
-    help: "Form elements must have labels",
-    helpUrl: "https://dequeuniversity.com/rules/axe/4.10/label",
-    wcag: ["1.3.1", "4.1.2"],
-    nodes: 2,
-  },
-  {
-    ruleId: "link-name",
-    impact: "serious",
-    help: "Links must have discernible text",
-    helpUrl: "https://dequeuniversity.com/rules/axe/4.10/link-name",
-    wcag: ["2.4.4", "4.1.2"],
-    nodes: 4,
-  },
-];
-
 export function CheckerForm() {
   const id = useId();
   const [url, setUrl] = useState("");
@@ -93,13 +58,7 @@ export function CheckerForm() {
       }
       setResult(data as ScanResult);
     } catch {
-      // Local demo fallback if API is unavailable during early build.
-      setResult({
-        url: trimmed,
-        scannedAt: new Date().toISOString(),
-        findings: DEMO_FINDINGS,
-        note: "Demo findings shown while the scan worker is being wired. Live axe-core scans run via the dedicated worker service.",
-      });
+      setError("Could not reach the checker API. Is the app running?");
     } finally {
       setLoading(false);
     }
